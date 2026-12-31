@@ -9,29 +9,24 @@
       --bg1: #050203;
       --bg2: #1d0409;
       --card: rgba(16, 4, 8, 0.86);
-      --border: rgba(178, 16, 46, 0.45);
-      --blood: #62122e;
+      --border: rgba(178, 18, 46, 0.45);
+      --blood: #b2122e;
       --crimson: #e11d48;
-      --rose: #fda4af;
+      --rose: #e8b4be;
       --text: #f7ecee;
     }
-
-    * {
-      box-sizing: border-box;
-    }
-
+    * { box-sizing: border-box; }
     body {
       margin: 0;
       padding: 22px 14px 54px;
       font-family: Georgia, "Times New Roman", serif;
       color: var(--text);
       background:
-        radial-gradient(circle at 50% 0%, rgba(178, 16, 46, 0.25), transparent 55%),
+        radial-gradient(circle at 50% 0%, rgba(178, 18, 46, 0.25), transparent 58%),
         linear-gradient(180deg, var(--bg2) 0%, var(--bg1) 72%);
       min-height: 100vh;
       overflow-x: hidden;
     }
-
     .bats {
       position: fixed;
       inset: 0;
@@ -39,7 +34,6 @@
       overflow: hidden;
       z-index: 0;
     }
-
     .bats span {
       position: absolute;
       bottom: -40px;
@@ -49,8 +43,725 @@
       text-shadow: 0 0 12px rgba(225, 29, 72, 0.45);
       animation: riseBat 14s linear infinite;
     }
-
     .bats span:nth-child(1) { left: 8%; animation-duration: 13s; }
     .bats span:nth-child(2) { left: 25%; animation-duration: 17s; animation-delay: 2s; font-size: 16px; }
     .bats span:nth-child(3) { left: 47%; animation-duration: 15s; animation-delay: 5s; color: var(--rose); }
-    .bats span:nth-child(4) { left: 68%; animation-duration: 18s; animation-delay: 
+    .bats span:nth-child(4) { left: 68%; animation-duration: 18s; animation-delay: 1s; }
+    .bats span:nth-child(5) { left: 86%; animation-duration: 14s; animation-delay: 4s; font-size: 17px; }
+    @keyframes riseBat {
+      0% { transform: translateY(0) translateX(0) scale(0.9); opacity: 0; }
+      20% { opacity: 0.36; }
+      50% { transform: translateY(-55vh) translateX(14px) scale(1.05); }
+      100% { transform: translateY(-112vh) translateX(-12px) scale(1.2); opacity: 0; }
+    }
+    .wrap { position: relative; z-index: 1; max-width: 960px; margin: 0 auto; }
+    .header {
+      text-align: center;
+      padding: 26px 18px;
+      margin-bottom: 22px;
+      border-radius: 6px 26px 6px 26px;
+      background: linear-gradient(160deg, rgba(120, 9, 28, 0.36), rgba(7, 2, 4, 0.94));
+      border: 1px solid var(--border);
+      outline: 1px solid rgba(232, 180, 190, 0.16);
+      outline-offset: -6px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.72), 0 0 28px rgba(178, 18, 46, 0.22);
+    }
+    .badge {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      letter-spacing: 1.4px;
+      color: var(--rose);
+      background: rgba(178, 18, 46, 0.18);
+      border: 1px solid rgba(225, 29, 72, 0.48);
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 4px 0;
+      font-size: 2.15rem;
+      font-weight: normal;
+      letter-spacing: 1px;
+      color: #fff5f7;
+      text-shadow: 0 0 20px rgba(225, 29, 72, 0.48);
+    }
+    .subtitle {
+      margin: 8px 0 0;
+      font-style: italic;
+      color: var(--rose);
+      font-size: 1rem;
+    }
+    .crest {
+      margin-top: 12px;
+      font-size: 0.9rem;
+      letter-spacing: 6px;
+      color: rgba(225, 29, 72, 0.78);
+    }
+    .poem {
+      margin: 22px 0;
+      padding: 22px 24px;
+      border-radius: 6px 20px 6px 20px;
+      background: linear-gradient(135deg, rgba(28, 5, 11, 0.9), rgba(8, 2, 5, 0.94));
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--crimson);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+      line-height: 1.88;
+      font-style: italic;
+      font-size: 1.02rem;
+    }
+    .poem p { margin: 0; }
+    .poem.closing {
+      border-color: rgba(225, 29, 72, 0.65);
+      border-left-color: var(--rose);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.75), 0 0 24px rgba(178, 18, 46, 0.2);
+    }
+    .poem.closing p { color: var(--rose); }
+    .name-note {
+      display: block;
+      margin-top: 14px;
+      font-size: 0.9rem;
+      color: var(--text);
+      opacity: 0.85;
+      font-weight: normal;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 4px 16px 4px 16px;
+      overflow: hidden;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.62);
+      cursor: pointer;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--crimson);
+      box-shadow: 0 14px 28px rgba(178, 18, 46, 0.35);
+    }
+    .card img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      display: block;
+      filter: contrast(1.06) saturate(0.95);
+    }
+    .caption {
+      padding: 9px 11px;
+      font-size: 0.88rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: linear-gradient(90deg, rgba(110, 8, 25, 0.42), rgba(7, 2, 4, 0.86));
+    }
+    .caption span:last-child { color: var(--crimson); }
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 1, 2, 0.96);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      padding: 20px;
+      z-index: 99;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 95vw;
+      max-height: 75vh;
+      border-radius: 8px 20px 8px 20px;
+      border: 2px solid var(--blood);
+      box-shadow: 0 0 32px rgba(225, 29, 72, 0.35);
+    }
+    .lightbox p { margin-top: 12px; color: var(--rose); font-style: italic; font-size: 1.02rem; }
+    .close-btn {
+      margin-top: 12px;
+      padding: 9px 22px;
+      border: 1px solid rgba(232, 180, 190, 0.38);
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--blood), #470410);
+      color: var(--text);
+      font-family: Georgia, serif;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="bats" aria-hidden="true">
+    <span>🦇</span><span>🩸</span><span>🦇</span><span>🥀</span><span>🦇</span>
+  </div>
+
+  <div class="wrap">
+    <div class="header">
+      <div class="badge">54 MOMENTOS · AMAIRANI &amp; EMMANUEL</div>
+      <h1>Nuestro año nocturno 🥀</h1>
+      <p class="subtitle">De Emonuel para Emoirani: cada foto guarda un pedacito de lo que vivimos juntos.</p>
+      <div class="crest">† 🦇 † 🩸 † 🦇 †</div>
+    </div>
+
+    <div class="grid">
+      <div class="card"><img src="1.jpg" alt="1"><div class="caption"><span>Recuerdo 1</span><span>🩸</span></div></div>
+      <div class="card"><img src="2.jpg" alt="2"><div class="caption"><span>Recuerdo 2</span><span>🩸</span></div></div>
+      <div class="card"><img src="3.jpg" alt="3"><div class="caption"><span>Recuerdo 3</span><span>🩸</span></div></div>
+      <div class="card"><img src="4.jpg" alt="4"><div class="caption"><span>Recuerdo 4</span><span>🩸</span></div></div>
+      <div class="card"><img src="5.jpg" alt="5"><div class="caption"><span>Recuerdo 5</span><span>🩸</span></div></div>
+      <div class="card"><img src="6.jpg" alt="6"><div class="caption"><span>Recuerdo 6</span><span>🩸</span></div></div>
+      <div class="card"><img src="7.jpeg" alt="7"><div class="caption"><span>Recuerdo 7</span><span>🩸</span></div></div>
+      <div class="card"><img src="8.jpg" alt="8"><div class="caption"><span>Recuerdo 8</span><span>🩸</span></div></div>
+      <div class="card"><img src="9.jpg" alt="9"><div class="caption"><span>Recuerdo 9</span><span>🩸</span></div></div>
+    </div>
+
+    <section class="poem" aria-label="Poema 1">
+      <p>Emoirani, desde que llegaste todo cambió,<br>
+      mi risa te aprendió de memoria y mi calma tiene tu voz.<br>
+      Te llevo conmigo incluso cuando no estás;<br>
+      tu nombre late en mi piel y cuando me miras así…<br>
+      ya no sé volver atrás.</p>
+    </section>
+
+    <div class="grid">
+      <div class="card"><img src="10.webp" alt="10"><div class="caption"><span>Recuerdo 10</span><span>🩸</span></div></div>
+      <div class="card"><img src="11.png" alt="11"><div class="caption"><span>Recuerdo 11</span><span>🩸</span></div></div>
+      <div class="card"><img src="12.jpg" alt="12"><div class="caption"><span>Recuerdo 12</span><span>🩸</span></div></div>
+      <div class="card"><img src="13.jpg" alt="13"><div class="caption"><span>Recuerdo 13</span><span>🩸</span></div></div>
+      <div class="card"><img src="14.jpg" alt="14"><div class="caption"><span>Recuerdo 14</span><span>🩸</span></div></div>
+      <div class="card"><img src="15.jpg" alt="15"><div class="caption"><span>Recuerdo 15</span><span>🩸</span></div></div>
+      <div class="card"><img src="16.png" alt="16"><div class="caption"><span>Recuerdo 16</span><span>🩸</span></div></div>
+      <div class="card"><img src="17.jpg" alt="17"><div class="caption"><span>Recuerdo 17</span><span>🩸</span></div></div>
+      <div class="card"><img src="18.jpg" alt="18"><div class="caption"><span>Recuerdo 18</span><span>🩸</span></div></div>
+    </div>
+
+    <section class="poem" aria-label="Poema 2">
+      <p>Nuestro año cupo en tus ojos,<br>
+      pero no cabe en el reloj;<br>
+      tus latidos me saben a hogar<br>
+      y tu mirada me enseña a amar.<br>
+      Quédate aquí, no digas nada,<br>
+      pongamos el mundo en pausa.</p>
+    </section>
+
+    <div class="grid">
+      <div class="card"><img src="19.jpg" alt="19"><div class="caption"><span>Recuerdo 19</span><span>🩸</span></div></div>
+      <div class="card"><img src="20.jpg" alt="20"><div class="caption"><span>Recuerdo 20</span><span>🩸</span></div></div>
+      <div class="card"><img src="21.jpeg" alt="21"><div class="caption"><span>Recuerdo 21</span><span>🩸</span></div></div>
+      <div class="card"><img src=" alt="21"><div class="caption"><span>Recuerdo 21b</span><span>🩸</span></div></div>
+      <div class="card"><img src="22.jpg" alt="22"><div class="caption"><span>Recuerdo 22</span><span>🩸</span></div></div>
+      <div class="card"><img src="23.jpg" alt="23"><div class="caption"><span>Recuerdo 23</span><span>🩸</span></div></div>
+      <div class="card"><img src="24.jpg" alt="24"><div class="caption"><span>Recuerdo 24</span><span>🩸</span></div></div>
+      <div class="card"><img src="25.jpg" alt="25"><div class="caption"><span>Recuerdo 25</span><span>🩸</span></div></div>
+      <div class="card"><img src="26.jpg" alt="26"><div class="caption"><span>Recuerdo 26</span><span>🩸</span></div></div>
+      <div class="card"><img src="27.jpg" alt="27"><div class="caption"><span>Recuerdo 27</span><span>🩸</span></div></div>
+    </div>
+
+    <section class="poem" aria-label="Poema 3">
+      <p>Bésame en la oscuridad,<br>
+      cuando la noche empieza a cantar.<br>
+      Camina lento, toma mi mano,<br>
+      que hoy el miedo no entra.<br>
+      Quiero dormir sobre tu pecho<br>
+      y olvidarme de todo lo demás,<br>
+      porque si estás conmigo, amor,<br>
+      no necesito nada más.</p>
+    </section>
+
+    <div class="grid">
+      <div class="card"><img src="28.jpg" alt="28"><div class="caption"><span>Recuerdo 28</span><span>🩸</span></div></div>
+      <div class="card"><img src="29.jpg" alt="29"><div class="caption"><span>Recuerdo 29</span><span>🩸</span></div></div>
+      <div class="card"><img src="30.jpg" alt="30"><div class="caption"><span>Recuerdo 30</span><span>🩸</span></div></div>
+      <div class="card"><img src="31.jpg" alt="31"><div class="caption"><span>Recuerdo 31</span><span>🩸</span></div></div>
+      <div class="card"><img src="32.jpg" alt="32"><div class="caption"><span>Recuerdo 32</span><span>🩸</span></div></div>
+      <div class="card"><img src="33.jpg" alt="33"><div class="caption"><span>Recuerdo 33</span><span>🩸</span></div></div>
+      <div class="card"><img src="34.jpg" alt="34"><div class="caption"><span>Recuerdo 34</span><span>🩸</span></div></div>
+      <div class="card"><img src="35.jpg" alt="35"><div class="caption"><span>Recuerdo 35</span><span>🩸</span></div></div>
+      <div class="card"><img src="36.jpg" alt="36"><div class="caption"><span>Recuerdo 36</span><span>🩸</span></div></div>
+    </div>
+
+    <section class="poem" aria-label="Poema 4">
+      <p>Eres mi vida, mi fe, mi alma,<br>
+      mi improvisación favorita.<br>
+      Abrázame fuerte,<br>
+      que sin ti me falta el aire.</p>
+    </section>
+
+    <div class="grid">
+      <div class="card"><img src="37.jpg" alt="37"><div class="caption"><span>Recuerdo 37</span><span>🩸</span></div></div>
+      <div class="card"><img src="38.jpg" alt="38"><div class="caption"><span>Recuerdo 38</span><span>🩸</span></div></div>
+      <div class="card"><img src="39.jpg" alt="39"><div class="caption"><span>Recuerdo 39</span><span>🩸</span></div></div>
+      <div class="card"><img src="40.jpg" alt="40"><div class="caption"><span>Recuerdo 40</span><span>🩸</span></div></div>
+      <div class="card"><img src="41.jpg" alt="41"><div class="caption"><span>Recuerdo 41</span><span>🩸</span></div></div>
+      <div class="card"><img src="42.jpg" alt="42"><div class="caption"><span>Recuerdo 42</span><span>🩸</span></div></div>
+      <div class="card"><img src="43.jpg" alt="43"><div class="caption"><span>Recuerdo 43</span><span>🩸</span></div></div>
+      <div class="card"><img src="44.jpg" alt="44"><div class="caption"><span>Recuerdo 44</span><span>🩸</span></div></div>
+      <div class="card"><img src="45.jpg" alt="45"><div class="caption"><span>Recuerdo 45</span><span>🩸</span></div></div>
+    </div>
+
+    <section class="poem" aria-label="Poema 5">
+      <p>Fuiste mi primera vez en creer…<br>
+      y quiero que seas la última en todo.<br>
+      Que pasen los años que quieran pasar,<br>
+      pero que nunca me falte tu modo de amar.<br>
+      No te vayas de mí:<br>
+      una eternidad nos espera.</p>
+    </section>
+
+    <div class="grid">
+      <div class="card"><img src="46.jpg" alt="46"><div class="caption"><span>Recuerdo 46</span><span>🩸</span></div></div>
+      <div class="card"><img src="47.jpg" alt="47"><div class="caption"><span>Recuerdo 47</span><span>🩸</span></div></div>
+      <div class="card"><img src="48.jpg" alt="48"><div class="caption"><span>Recuerdo 48</span><span>🩸</span></div></div>
+      <div class="card"><img src="49.jpg" alt="49"><div class="caption"><span>Recuerdo 49</span><span>🩸</span></div></div>
+      <div class="card"><img src="50.jpg" alt="50"><div class="caption"><span>Recuerdo 50</span><span>🩸</span></div></div>
+      <div class="card"><img src="51.jpg" alt="51"><div class="caption"><span>Recuerdo 51</span><span>🩸</span></div></div>
+      <div class="card"><img src="52.jpg" alt="52"><div class="caption"><span>Recuerdo 52</span><span>🩸</span></div></div>
+      <div class="card"><img src="53.jpg" alt="53"><div class="caption"><span>Recuerdo 53</span><span>🩸</span></div></div>
+      <div class="card"><img src="54.jpg" alt="54"><div class="caption"><span>Recuerdo 54</span><span>🩸</span></div></div>
+    </div>
+
+    <section class="poem closing" aria-label="Cierre">
+      <p>Y sin embargo, cuando nos encontramos,<br>
+      todo cobra sentido.<br>
+      Mis vacíos fueron hechos<br>
+      con la forma exacta de tus salientes,<br>
+      y tus irregularidades descansan suavemente<br>
+      en mis esquinas torcidas.<br>
+      No tuvimos que cambiar para encajar:<br>
+      simplemente nos reconocimos.<br><br>
+      Porque no somos piezas comunes…<br>
+      somos esas dos formas únicas que, al tocarse,<br>
+      descubren que siempre estuvieron destinadas<br>
+      a completar el mismo dibujo.<br><br>
+      Déjame abrazar tus miedos,<br>
+      déjame besar tus inseguridades,<br>
+      y recorrer con calma el mapa de tu piel,<br>
+      donde habita la verdad de lo que eres.<br>
+      Amo cada centímetro de tu cuerpo,<br>
+      la curva exacta de tus hombros,<br>
+      la luz que se posa en tus caderas<br>
+      y el ritmo pausado de tu pecho.<br>
+      No me importa lo que el espejo te diga<br>
+      cuando el cansancio te nubla la mirada;<br>
+      yo veo en tu silueta un refugio,<br>
+      en tus manos un universo entero<br>
+      y en tu forma de estar un milagro cotidiano.<br>
+      Quédate tranquila en este abrazo,<br>
+      que hoy celebro tu forma, tu peso, tu calor,<br>
+      y te amo exactamente así,<br>
+      tal y como eres, sin quitarle ni ponerle nada.<br><br>
+      Firmado: Emonuel, tu emo de siempre,<br>
+      para Emoirani — Amayrani y Emmanuel, por siempre.<br>
+      <span class="name-note">P.D.: También lo escribo Amairani porque me encanta su nombre.</span></p>
+    </section>
+  </div>
+
+  <div class="lightbox" id="lightbox">
+    <img id="lbImg" src="" alt="">
+    <p id="lbText"></p>
+    <button class="close-btn" id="closeBtn">Cerrar</button>
+  </div>
+
+  <script>
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lbImg');
+    const lbText = document.getElementById('lbText');
+    document.querySelectorAll('.card').forEach(card => {
+      card.addEventListener('click', () => {
+        const img = card.querySelector('img');
+        const label = card.querySelector('.caption span').textContent;
+        lbImg.src = img.src;
+        lbText.textContent = label;
+        lb.classList.add('open');
+      });
+    });
+    document.getElementById('closeBtn').addEventListener('click', () => lb.classList.remove('open'));
+    lb.addEventListener('click', e => { if (e.target === lb) lb.classList.remove('open'); });
+  </script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Amairani &amp; Emmanuel · Nocturno</title>
+  <style>
+    :root {
+      --bg1: #050203;
+      --bg2: #1d0409;
+      --card: rgba(16, 4, 8, 0.86);
+      --border: rgba(178, 18, 46, 0.45);
+      --blood: #b2122e;
+      --crimson: #e11d48;
+      --rose: #e8b4be;
+      --text: #f7ecee;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 22px 14px 54px;
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 50% 0%, rgba(178, 18, 46, 0.25), transparent 58%),
+        linear-gradient(180deg, var(--bg2) 0%, var(--bg1) 72%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    .bats {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .bats span {
+      position: absolute;
+      bottom: -40px;
+      font-size: 20px;
+      color: var(--blood);
+      opacity: 0.28;
+      text-shadow: 0 0 12px rgba(225, 29, 72, 0.45);
+      animation: riseBat 14s linear infinite;
+    }
+    .bats span:nth-child(1) { left: 8%; animation-duration: 13s; }
+    .bats span:nth-child(2) { left: 25%; animation-duration: 17s; animation-delay: 2s; font-size: 16px; }
+    .bats span:nth-child(3) { left: 47%; animation-duration: 15s; animation-delay: 5s; color: var(--rose); }
+    .bats span:nth-child(4) { left: 68%; animation-duration: 18s; animation-delay: 1s; }
+    .bats span:nth-child(5) { left: 86%; animation-duration: 14s; animation-delay: 4s; font-size: 17px; }
+    @keyframes riseBat {
+      0% { transform: translateY(0) translateX(0) scale(0.9); opacity: 0; }
+      20% { opacity: 0.36; }
+      50% { transform: translateY(-55vh) translateX(14px) scale(1.05); }
+      100% { transform: translateY(-112vh) translateX(-12px) scale(1.2); opacity: 0; }
+    }
+    .wrap { position: relative; z-index: 1; max-width: 960px; margin: 0 auto; }
+    .header {
+      text-align: center;
+      padding: 26px 18px;
+      margin-bottom: 22px;
+      border-radius: 6px 26px 6px 26px;
+      background: linear-gradient(160deg, rgba(120, 9, 28, 0.36), rgba(7, 2, 4, 0.94));
+      border: 1px solid var(--border);
+      outline: 1px solid rgba(232, 180, 190, 0.16);
+      outline-offset: -6px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.72), 0 0 28px rgba(178, 18, 46, 0.22);
+    }
+    .badge {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      letter-spacing: 1.4px;
+      color: var(--rose);
+      background: rgba(178, 18, 46, 0.18);
+      border: 1px solid rgba(225, 29, 72, 0.48);
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 4px 0;
+      font-size: 2.15rem;
+      font-weight: normal;
+      letter-spacing: 1px;
+      color: #fff5f7;
+      text-shadow: 0 0 20px rgba(225, 29, 72, 0.48);
+    }
+    .subtitle {
+      margin: 8px 0 0;
+      font-style: italic;
+      color: var(--rose);
+      font-size: 1rem;
+    }
+    .crest {
+      margin-top: 12px;
+      font-size: 0.9rem;
+      letter-spacing: 6px;
+      color: rgba(225, 29, 72, 0.78);
+    }
+    .poem {
+      margin: 22px 0;
+      padding: 22px 24px;
+      border-radius: 6px 20px 6px 20px;
+      background: linear-gradient(135deg, rgba(28, 5, 11, 0.9), rgba(8, 2, 5, 0.94));
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--crimson);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+      line-height: 1.88;
+      font-style: italic;
+      font-size: 1.02rem;
+    }
+    .poem p { margin: 0; }
+    .poem.closing {
+      border-color: rgba(225, 29, 72, 0.65);
+      border-left-color: var(--rose);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.75), 0 0 24px rgba(178, 18, 46, 0.2);
+    }
+    .poem.closing p { color: var(--rose); }
+    .name-note {
+      display: block;
+      margin-top: 14px;
+      font-size: 0.9rem;
+      color: var(--text);
+      opacity: 0.85;
+      font-weight: normal;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 4px 16px 4px 16px;
+      overflow: hidden;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.62);
+      cursor: pointer;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--crimson);
+      box-shadow: 0 14px 28px rgba(178, 18, 46, 0.35);
+    }
+    .card img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      display: block;
+      filter: contrast(1.06) saturate(0.95);
+    }
+    .caption {
+      padding: 9px 11px;
+      font-size: 0.88rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: linear-gradient(90deg, rgba(110, 8, 25, 0.42), rgba(7, 2, 4, 0.86));
+    }
+    .caption span:last-child { color: var(--crimson); }
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 1, 2, 0.96);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      padding: 20px;
+      z-index: 99;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 95vw;
+      max-height: 75vh;
+      border-radius: 8px 20px 8px 20px;
+      border: 2px solid var(--blood);
+      box-shadow: 0 0 32px rgba(225, 29, 72, 0.35);
+    }
+    .lightbox p { margin-top: 12px; color: var(--rose); font-style: italic; font-size: 1.02rem; }
+    .close-btn {
+      margin-top: 12px;
+      padding: 9px 22px;
+      border: 1px solid rgba(232, 180, 190, 0.38);
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--blood), #470410);
+      color: var(--text);
+      font-family: Georgia, serif;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="bats" aria-hidden="true">
+    <span>🦇</span><span>🩸</span><span>🦇</span><span>🥀</span><span>🦇</span>
+  </div>
+
+  <div class="wrap">
+    <div class="header">
+      <div class="badge">54 MOMENTOS · AMAIRANI &amp; EMMANUEL</div>
+      <h1>Nuestro año nocturno 🥀</h1>
+      <p class="subtitle">De Emonuel para Emoirani: cada foto guarda un pedacito de lo que vivimos juntos.</p>
+      <div class="crest">† 🦇 † 🩸 † 🦇 †</div>
+    </div>
+
+    <div class="grid">
+      <div class="card"><img src="1.jpg" alt="1"><div class="caption"><span>Recuerdo 1</span><span>🩸</span></div></div>
+      <div class="card"><img src="2.jpg" alt="2"><div class="caption"><span>Recuerdo 2</span><span>🩸</span></div></div>
+      <div class="card"><img src="3.jpg" alt="3"><div class="caption"><span>Recuerdo 3</span><span>🩸</span></div></div>
+      <div class="card"><img src="4.jpg" alt="4"><div class="caption"><span>Recuerdo 4</span><span>🩸</span></div></div>
+      <div class="card"><img src="5.jpg" alt="5"><div class="caption"><span>Recuerdo 5</span><span>🩸</span></div></div>
+      <div class="card"><img src="6.jpg" alt="6"><div class="caption"><span>Recuerdo 6</span><span>🩸</span></div></div>
+      <div class="card"><img src="7.jpeg" alt="7"><div class="caption"><span>Recuerdo 7</span><span>🩸</span></div></div>
+      <div class="card"><img src="8.jpg" alt="8"><div class="caption"><span>Recuerdo 8</span><span>🩸</span></div></div>
+      <div class="card"><img src="9.jpg" alt="9"><div class="caption"><span>Recuerdo 9</span><span>🩸</span></div></div>
+    </div>
+
+    <section class="poem" aria-label="Poema 1">
+      <p>Emoirani, desde que llegaste todo cambió,<br>
+      mi risa te aprendió de memoria y mi calma tiene tu voz.<br>
+      Te llevo conmigo incluso cuando no estás;<br>
+      tu nombre late en mi piel y cuando me miras así…<br>
+      ya no sé volver atrás.</p>
+    </section>
+
+    <div class="grid">
+      <div class="card"><img src="10.webp" alt="10"><div class="caption"><span>Recuerdo 10</span><span>🩸</span></div></div>
+      <div class="card"><img src="11.png" alt="11"><div class="caption"><span>Recuerdo 11</span><span>🩸</span></div></div>
+      <div class="card"><img src="12.jpg" alt="12"><div class="caption"><span>Recuerdo 12</span><span>🩸</span></div></div>
+      <div class="card"><img src="13.jpg" alt="13"><div class="caption"><span>Recuerdo 13</span><span>🩸</span></div></div>
+      <div class="card"><img src="14.jpg" alt="14"><div class="caption"><span>Recuerdo 14</span><span>🩸</span></div></div>
+      <div class="card"><img src="15.jpg" alt="15"><div class="caption"><span>Recuerdo 15</span><span>🩸</span></div></div>
+      <div class="card"><img src="16.png" alt="16"><div class="caption"><span>Recuerdo 16</span><span>🩸</span></div></div>
+      <div class="card"><img src="17.jpg" alt="17"><div class="caption"><span>Recuerdo 17</span><span>🩸</span></div></div>
+      <div class="card"><img src="18.jpg" alt="18"><div class="caption"><span>Recuerdo 18</span><span>🩸</span></div></div>
+    </div>
+
+    <section class="poem" aria-label="Poema 2">
+      <p>Nuestro año cupo en tus ojos,<br>
+      pero no cabe en el reloj;<br>
+      tus latidos me saben a hogar<br>
+      y tu mirada me enseña a amar.<br>
+      Quédate aquí, no digas nada,<br>
+      pongamos el mundo en pausa.</p>
+    </section>
+
+    <div class="grid">
+      <div class="card"><img src="19.jpg" alt="19"><div class="caption"><span>Recuerdo 19</span><span>🩸</span></div></div>
+      <div class="card"><img src="20.jpg" alt="20"><div class="caption"><span>Recuerdo 20</span><span>🩸</span></div></div>
+      <div class="card"><img src="21.jpeg" alt="21"><div class="caption"><span>Recuerdo 21</span><span>🩸</span></div></div>
+      <div class="card"><img src=" alt="21"><div class="caption"><span>Recuerdo 21b</span><span>🩸</span></div></div>
+      <div class="card"><img src="22.jpg" alt="22"><div class="caption"><span>Recuerdo 22</span><span>🩸</span></div></div>
+      <div class="card"><img src="23.jpg" alt="23"><div class="caption"><span>Recuerdo 23</span><span>🩸</span></div></div>
+      <div class="card"><img src="24.jpg" alt="24"><div class="caption"><span>Recuerdo 24</span><span>🩸</span></div></div>
+      <div class="card"><img src="25.jpg" alt="25"><div class="caption"><span>Recuerdo 25</span><span>🩸</span></div></div>
+      <div class="card"><img src="26.jpg" alt="26"><div class="caption"><span>Recuerdo 26</span><span>🩸</span></div></div>
+      <div class="card"><img src="27.jpg" alt="27"><div class="caption"><span>Recuerdo 27</span><span>🩸</span></div></div>
+    </div>
+
+    <section class="poem" aria-label="Poema 3">
+      <p>Bésame en la oscuridad,<br>
+      cuando la noche empieza a cantar.<br>
+      Camina lento, toma mi mano,<br>
+      que hoy el miedo no entra.<br>
+      Quiero dormir sobre tu pecho<br>
+      y olvidarme de todo lo demás,<br>
+      porque si estás conmigo, amor,<br>
+      no necesito nada más.</p>
+    </section>
+
+    <div class="grid">
+      <div class="card"><img src="28.jpg" alt="28"><div class="caption"><span>Recuerdo 28</span><span>🩸</span></div></div>
+      <div class="card"><img src="29.jpg" alt="29"><div class="caption"><span>Recuerdo 29</span><span>🩸</span></div></div>
+      <div class="card"><img src="30.jpg" alt="30"><div class="caption"><span>Recuerdo 30</span><span>🩸</span></div></div>
+      <div class="card"><img src="31.jpg" alt="31"><div class="caption"><span>Recuerdo 31</span><span>🩸</span></div></div>
+      <div class="card"><img src="32.jpg" alt="32"><div class="caption"><span>Recuerdo 32</span><span>🩸</span></div></div>
+      <div class="card"><img src="33.jpg" alt="33"><div class="caption"><span>Recuerdo 33</span><span>🩸</span></div></div>
+      <div class="card"><img src="34.jpg" alt="34"><div class="caption"><span>Recuerdo 34</span><span>🩸</span></div></div>
+      <div class="card"><img src="35.jpg" alt="35"><div class="caption"><span>Recuerdo 35</span><span>🩸</span></div></div>
+      <div class="card"><img src="36.jpg" alt="36"><div class="caption"><span>Recuerdo 36</span><span>🩸</span></div></div>
+    </div>
+
+    <section class="poem" aria-label="Poema 4">
+      <p>Eres mi vida, mi fe, mi alma,<br>
+      mi improvisación favorita.<br>
+      Abrázame fuerte,<br>
+      que sin ti me falta el aire.</p>
+    </section>
+
+    <div class="grid">
+      <div class="card"><img src="37.jpg" alt="37"><div class="caption"><span>Recuerdo 37</span><span>🩸</span></div></div>
+      <div class="card"><img src="38.jpg" alt="38"><div class="caption"><span>Recuerdo 38</span><span>🩸</span></div></div>
+      <div class="card"><img src="39.jpg" alt="39"><div class="caption"><span>Recuerdo 39</span><span>🩸</span></div></div>
+      <div class="card"><img src="40.jpg" alt="40"><div class="caption"><span>Recuerdo 40</span><span>🩸</span></div></div>
+      <div class="card"><img src="41.jpg" alt="41"><div class="caption"><span>Recuerdo 41</span><span>🩸</span></div></div>
+      <div class="card"><img src="42.jpg" alt="42"><div class="caption"><span>Recuerdo 42</span><span>🩸</span></div></div>
+      <div class="card"><img src="43.jpg" alt="43"><div class="caption"><span>Recuerdo 43</span><span>🩸</span></div></div>
+      <div class="card"><img src="44.jpg" alt="44"><div class="caption"><span>Recuerdo 44</span><span>🩸</span></div></div>
+      <div class="card"><img src="45.jpg" alt="45"><div class="caption"><span>Recuerdo 45</span><span>🩸</span></div></div>
+    </div>
+
+    <section class="poem" aria-label="Poema 5">
+      <p>Fuiste mi primera vez en creer…<br>
+      y quiero que seas la última en todo.<br>
+      Que pasen los años que quieran pasar,<br>
+      pero que nunca me falte tu modo de amar.<br>
+      No te vayas de mí:<br>
+      una eternidad nos espera.</p>
+    </section>
+
+    <div class="grid">
+      <div class="card"><img src="46.jpg" alt="46"><div class="caption"><span>Recuerdo 46</span><span>🩸</span></div></div>
+      <div class="card"><img src="47.jpg" alt="47"><div class="caption"><span>Recuerdo 47</span><span>🩸</span></div></div>
+      <div class="card"><img src="48.jpg" alt="48"><div class="caption"><span>Recuerdo 48</span><span>🩸</span></div></div>
+      <div class="card"><img src="49.jpg" alt="49"><div class="caption"><span>Recuerdo 49</span><span>🩸</span></div></div>
+      <div class="card"><img src="50.jpg" alt="50"><div class="caption"><span>Recuerdo 50</span><span>🩸</span></div></div>
+      <div class="card"><img src="51.jpg" alt="51"><div class="caption"><span>Recuerdo 51</span><span>🩸</span></div></div>
+      <div class="card"><img src="52.jpg" alt="52"><div class="caption"><span>Recuerdo 52</span><span>🩸</span></div></div>
+      <div class="card"><img src="53.jpg" alt="53"><div class="caption"><span>Recuerdo 53</span><span>🩸</span></div></div>
+      <div class="card"><img src="54.jpg" alt="54"><div class="caption"><span>Recuerdo 54</span><span>🩸</span></div></div>
+    </div>
+
+    <section class="poem closing" aria-label="Cierre">
+      <p>Y sin embargo, cuando nos encontramos,<br>
+      todo cobra sentido.<br>
+      Mis vacíos fueron hechos<br>
+      con la forma exacta de tus salientes,<br>
+      y tus irregularidades descansan suavemente<br>
+      en mis esquinas torcidas.<br>
+      No tuvimos que cambiar para encajar:<br>
+      simplemente nos reconocimos.<br><br>
+      Porque no somos piezas comunes…<br>
+      somos esas dos formas únicas que, al tocarse,<br>
+      descubren que siempre estuvieron destinadas<br>
+      a completar el mismo dibujo.<br><br>
+      Déjame abrazar tus miedos,<br>
+      déjame besar tus inseguridades,<br>
+      y recorrer con calma el mapa de tu piel,<br>
+      donde habita la verdad de lo que eres.<br>
+      Amo cada centímetro de tu cuerpo,<br>
+      la curva exacta de tus hombros,<br>
+      la luz que se posa en tus caderas<br>
+      y el ritmo pausado de tu pecho.<br>
+      No me importa lo que el espejo te diga<br>
+      cuando el cansancio te nubla la mirada;<br>
+      yo veo en tu silueta un refugio,<br>
+      en tus manos un universo entero<br>
+      y en tu forma de estar un milagro cotidiano.<br>
+      Quédate tranquila en este abrazo,<br>
+      que hoy celebro tu forma, tu peso, tu calor,<br>
+      y te amo exactamente así,<br>
+      tal y como eres, sin quitarle ni ponerle nada.<br><br>
+      Firmado: Emonuel, tu emo de siempre,<br>
+      para Emoirani — Amayrani y Emmanuel, por siempre.<br>
+      <span class="name-note">P.D.: También lo escribo Amairani porque me encanta su nombre.</span></p>
+    </section>
+  </div>
+
+  <div class="lightbox" id="lightbox">
+    <img id="lbImg" src="" alt="">
+    <p id="lbText"></p>
+    <button class="close-btn" id="closeBtn">Cerrar</button>
+  </div>
+
+  <script>
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lbImg');
+    const lbText = document.getElementById('lbText');
+    document.querySelectorAll('.card').forEach(card => {
+      card.addEventListener('click', () => {
+        const img = card.querySelector('img');
+        const label = card.querySelector('.caption span').textContent;
+        lbImg.src = img.src;
+        lbText.textContent = label;
+        lb.classList.add('open');
+      });
+    });
+    document.getElementById('closeBtn').addEventListener('click', () => lb.classList.remove('open'));
+    lb.addEventListener('click', e => { if (e.target === lb) lb.classList.remove('open'); });
+  </script>
+</body>
+</html>
+
