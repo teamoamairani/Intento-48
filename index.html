@@ -3,30 +3,35 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Amayrani &amp; Emmanuel · Nocturno</title>
+  <title>Amairani &amp; Emmanuel · Nocturno</title>
   <style>
     :root {
       --bg1: #050203;
       --bg2: #1d0409;
       --card: rgba(16, 4, 8, 0.86);
-      --border: rgba(178, 18, 46, 0.45);
-      --blood: #b2122e;
+      --border: rgba(178, 16, 46, 0.45);
+      --blood: #62122e;
       --crimson: #e11d48;
-      --rose: #e8b4be;
+      --rose: #fda4af;
       --text: #f7ecee;
     }
-    * { box-sizing: border-box; }
+
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       margin: 0;
       padding: 22px 14px 54px;
       font-family: Georgia, "Times New Roman", serif;
       color: var(--text);
       background:
-        radial-gradient(circle at 50% 0%, rgba(178, 18, 46, 0.25), transparent 58%),
+        radial-gradient(circle at 50% 0%, rgba(178, 16, 46, 0.25), transparent 55%),
         linear-gradient(180deg, var(--bg2) 0%, var(--bg1) 72%);
       min-height: 100vh;
       overflow-x: hidden;
     }
+
     .bats {
       position: fixed;
       inset: 0;
@@ -34,6 +39,7 @@
       overflow: hidden;
       z-index: 0;
     }
+
     .bats span {
       position: absolute;
       bottom: -40px;
@@ -43,17 +49,8 @@
       text-shadow: 0 0 12px rgba(225, 29, 72, 0.45);
       animation: riseBat 14s linear infinite;
     }
+
     .bats span:nth-child(1) { left: 8%; animation-duration: 13s; }
     .bats span:nth-child(2) { left: 25%; animation-duration: 17s; animation-delay: 2s; font-size: 16px; }
     .bats span:nth-child(3) { left: 47%; animation-duration: 15s; animation-delay: 5s; color: var(--rose); }
-    .bats span:nth-child(4) { left: 68%; animation-duration: 18s; animation-delay: 1s; }
-    .bats span:nth-child(5) { left: 86%; animation-duration: 14s; animation-delay: 4s; font-size: 17px; }
-    @keyframes riseBat {
-      0% { transform: translateY(0) translateX(0) scale(0.9); opacity: 0; }
-      20% { opacity: 0.36; }
-      50% { transform: translateY(-55vh) translateX(14px) scale(1.05); }
-      100% { transform: translateY(-112vh) translateX(-12px) scale(1.2); opacity: 0; }
-    }
-    .wrap { position: relative; z-index: 1; max-width: 960px; margin: 0 auto; }
-    .header {
-      text-align
+    .bats span:nth-child(4) { left: 
